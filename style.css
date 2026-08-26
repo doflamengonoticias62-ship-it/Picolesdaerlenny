@@ -1,0 +1,974 @@
+/* =================================================================
+   SORVETES DA ERLENY — ARQUIVO DE ESTILOS
+   Organização deste arquivo (use CTRL+F / busca para navegar):
+   1. Variáveis e reset
+   2. Utilidades gerais (container, botões, títulos)
+   3. Cabeçalho / menu
+   4. Banner principal
+   5. Produtos
+   6. Galeria + modal
+   7. Contato
+   8. WhatsApp flutuante e botão topo
+   9. Rodapé
+   10. Animações
+   11. Responsivo (celular)
+================================================================= */
+
+
+/* =================================================================
+   1. VARIÁVEIS E RESET
+================================================================= */
+:root {
+  /* Paleta de cores inspirada no logo da loja: vinho, rosa morango e
+     água-marinha, sobre um fundo creme (em vez de branco puro) */
+  --cor-primaria: #ff6f81;       /* rosa morango */
+  --cor-primaria-escura: #d43a56;
+  --cor-secundaria: #22b8b0;     /* água-marinha refrescante */
+  --cor-secundaria-escura: #158a84;
+  --cor-acento: #ffc94a;         /* amarelo baunilha/creme */
+
+  --cor-vinho: #5c1a35;          /* vinho escuro do logo — usado em textos/rodapé/detalhes */
+  --cor-vinho-escura: #3d0f24;
+
+  --cor-texto: #3a2230;          /* tom escuro amarronzado, mais quente que cinza puro */
+  --cor-texto-claro: #7d5f6c;
+  --cor-fundo: #fffaf6;          /* creme suave, não branco puro */
+  --cor-fundo-alt: #fdeaf0;      /* rosa clarinho, para alternar seções */
+  --cor-fundo-alt2: #e8f9f7;     /* água-marinha clarinha, para alternar seções */
+  --cor-borda: #f3d9e2;
+
+  --fonte-titulo: 'Segoe UI', 'Poppins', Arial, sans-serif;
+  --fonte-texto: 'Segoe UI', Arial, sans-serif;
+
+  --raio: 18px;
+  --raio-pequeno: 10px;
+  --sombra: 0 8px 24px rgba(92, 26, 53, 0.10);
+  --sombra-hover: 0 16px 34px rgba(92, 26, 53, 0.20);
+
+  --transicao: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* rolagem suave nativa (reforçada também via JS) */
+}
+
+body {
+  font-family: var(--fonte-texto);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Compensar o cabeçalho fixo ao rolar até uma seção */
+section[id],
+header[id] {
+  scroll-margin-top: 76px;
+}
+
+
+/* =================================================================
+   2. UTILIDADES GERAIS
+================================================================= */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.titulo-secao {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  text-align: center;
+  margin-bottom: 8px;
+  color: var(--cor-texto);
+}
+
+.subtitulo-secao {
+  text-align: center;
+  color: var(--cor-texto-claro);
+  margin-bottom: 40px;
+  font-size: 1rem;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform var(--transicao), box-shadow var(--transicao), background-color var(--transicao);
+  white-space: nowrap;
+  width: 100%;
+}
+
+.btn--primario {
+  width: auto;
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-escura));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255, 111, 129, 0.35);
+}
+
+.btn--primario:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(255, 111, 129, 0.45);
+}
+
+.btn--secundario {
+  width: auto;
+  background: var(--cor-fundo);
+  color: var(--cor-secundaria-escura);
+  border: 2px solid var(--cor-secundaria);
+}
+
+.btn--secundario:hover {
+  background: var(--cor-secundaria);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.btn--whatsapp {
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(37, 211, 102, 0.35);
+}
+
+.btn--whatsapp:hover {
+  background: #1ebe5b;
+  transform: translateY(-3px);
+}
+
+/* Quando a imagem não é encontrada (onerror), mostramos um fundo bonito no lugar */
+.img-placeholder--erro {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--cor-secundaria) 0%, var(--cor-primaria) 100%);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+
+/* =================================================================
+   3. CABEÇALHO / MENU
+================================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255, 250, 246, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(92, 26, 53, 0.08);
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--cor-primaria), var(--cor-acento), var(--cor-secundaria)) 1;
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-vinho);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav__link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--cor-texto);
+  position: relative;
+  padding: 6px 0;
+  transition: color var(--transicao);
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--cor-primaria);
+  transition: width var(--transicao);
+}
+
+.nav__link:hover {
+  color: var(--cor-primaria-escura);
+}
+
+.nav__link:hover::after {
+  width: 100%;
+}
+
+.nav__link--instagram {
+  color: var(--cor-secundaria-escura);
+}
+
+/* Botão hambúrguer (escondido no desktop) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 34px;
+  height: 34px;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: var(--cor-texto);
+  border-radius: 2px;
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+/* Estado do menu aberto (classe adicionada via JS) */
+.menu-toggle.ativo span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-toggle.ativo span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.ativo span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* =================================================================
+   4. BANNER PRINCIPAL
+================================================================= */
+.banner {
+  position: relative;
+  background: linear-gradient(160deg, var(--cor-fundo-alt) 0%, var(--cor-fundo) 55%, var(--cor-fundo-alt2) 100%);
+  padding: 56px 0;
+  overflow: hidden;
+}
+
+/* Bolhas coloridas desfocadas no fundo do banner, só decorativas */
+.banner::before,
+.banner::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.banner::before {
+  width: 260px;
+  height: 260px;
+  background: var(--cor-primaria);
+  top: -80px;
+  left: -60px;
+}
+
+.banner::after {
+  width: 320px;
+  height: 320px;
+  background: var(--cor-secundaria);
+  bottom: -120px;
+  right: -80px;
+}
+
+.banner__container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 46px;
+  flex-wrap: wrap;
+}
+
+.banner__texto {
+  flex: 1 1 380px;
+}
+
+.banner__texto h1 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.banner__texto p {
+  color: var(--cor-texto-claro);
+  font-size: 1.05rem;
+  margin-bottom: 26px;
+  max-width: 460px;
+}
+
+.banner__imagem {
+  flex: 1 1 340px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra-hover);
+}
+
+.banner__imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner__imagem .img-placeholder--erro::before {
+  content: "🍦 Foto principal em breve";
+  padding: 20px;
+}
+
+
+/* =================================================================
+   5. PRODUTOS
+================================================================= */
+.produtos {
+  padding: 60px 0;
+}
+
+/* Grade pensada para os 3 produtos: 1 coluna no celular pequeno,
+   2 colunas em telas médias e 3 colunas a partir do tablet/desktop */
+.produtos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 26px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.card-produto {
+  position: relative;
+  background: var(--cor-fundo);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Faixa colorida decorativa no topo de cada card */
+.card-produto::before {
+  content: "";
+  display: block;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-acento), var(--cor-secundaria));
+}
+
+.card-produto:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-hover);
+}
+
+.card-produto__imagem {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--cor-fundo-alt);
+}
+
+.card-produto__imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card-produto:hover .card-produto__imagem img {
+  transform: scale(1.08);
+}
+
+.card-produto__imagem .img-placeholder--erro::before {
+  content: "🍦";
+  font-size: 2.6rem;
+}
+
+.card-produto__conteudo {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.card-produto__conteudo h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+}
+
+.card-produto__preco {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--cor-primaria-escura);
+  margin-bottom: 6px;
+}
+
+.card-produto__conteudo .btn {
+  margin-top: auto;
+}
+
+/* Seletor de quantidade (− / número / +) dentro de cada card */
+.quantidade {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.quantidade__btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cor-fundo-alt);
+  color: var(--cor-primaria-escura);
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transicao), transform var(--transicao);
+}
+
+.quantidade__btn:hover {
+  background: var(--cor-primaria);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.quantidade__btn:active {
+  transform: scale(0.94);
+}
+
+.quantidade__valor {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Subtotal exibido no card quando a quantidade é maior que 0 */
+.card-produto__subtotal {
+  font-size: 0.85rem;
+  color: var(--cor-secundaria-escura);
+  font-weight: 600;
+}
+
+/* Destaque leve no card quando ele tem itens escolhidos */
+.card-produto--selecionado {
+  box-shadow: 0 0 0 3px var(--cor-secundaria), var(--sombra-hover);
+}
+
+
+/* Resumo do pedido: soma tudo o que foi escolhido nos seletores acima */
+.pedido-resumo {
+  max-width: 460px;
+  margin: 40px auto 0;
+  background: linear-gradient(180deg, var(--cor-fundo-alt) 0%, var(--cor-fundo) 100%);
+  border: 2px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  padding: 26px 24px;
+  box-shadow: var(--sombra);
+}
+
+.pedido-resumo h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.pedido-resumo__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  min-height: 24px;
+}
+
+.pedido-resumo__lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.pedido-resumo__vazio {
+  color: var(--cor-texto-claro);
+  font-style: italic;
+  justify-content: center !important;
+  text-align: center;
+}
+
+.pedido-resumo__item-nome {
+  color: var(--cor-texto);
+}
+
+.pedido-resumo__item-preco {
+  color: var(--cor-texto-claro);
+  white-space: nowrap;
+}
+
+.pedido-resumo__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-top: 2px dashed var(--cor-borda);
+  padding-top: 14px;
+  margin-bottom: 20px;
+  color: var(--cor-primaria-escura);
+}
+
+.pedido-resumo .btn {
+  width: 100%;
+}
+
+.pedido-resumo .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none;
+}
+
+
+/* =================================================================
+   6. GALERIA + MODAL
+================================================================= */
+.galeria {
+  padding: 60px 0;
+  background: var(--cor-fundo-alt2);
+}
+
+.galeria__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.galeria__item {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--raio-pequeno);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  padding: 0;
+  transition: transform var(--transicao);
+}
+
+.galeria__item:hover {
+  transform: scale(1.03);
+}
+
+.galeria__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.galeria__item:hover img {
+  transform: scale(1.1);
+}
+
+.galeria__item .img-placeholder--erro::before {
+  content: "📷";
+  font-size: 2rem;
+}
+
+/* Modal (janela) para exibir a foto da galeria ampliada */
+.modal {
+  display: none; /* fica visível quando a classe "modal--aberto" é adicionada via JS */
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal--aberto {
+  display: flex;
+}
+
+.modal__imagem {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: var(--raio-pequeno);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal__fechar {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 2.2rem;
+  color: #fff;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transicao);
+}
+
+.modal__fechar:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =================================================================
+   7. CONTATO / PEDIDOS
+================================================================= */
+.contato {
+  position: relative;
+  padding: 64px 0 84px;
+  background: linear-gradient(160deg, var(--cor-vinho) 0%, var(--cor-vinho-escura) 100%);
+  overflow: hidden;
+}
+
+/* Bolha decorativa desfocada, mesmo estilo do banner, para dar unidade visual */
+.contato::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  filter: blur(70px);
+  opacity: 0.25;
+  top: -100px;
+  right: -80px;
+  pointer-events: none;
+}
+
+.contato .titulo-secao,
+.contato .subtitulo-secao {
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.contato .subtitulo-secao {
+  color: #f2d9e2;
+}
+
+.contato__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contato__card {
+  background: var(--cor-fundo);
+  border-radius: var(--raio);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.contato__card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-hover);
+}
+
+.contato__icone {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.contato__card h3 {
+  font-family: var(--fonte-titulo);
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.contato__card p {
+  color: var(--cor-texto-claro);
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+}
+
+
+/* =================================================================
+   8. WHATSAPP FLUTUANTE E BOTÃO TOPO
+================================================================= */
+.whatsapp-flutuante {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
+  z-index: 999;
+  animation: pulsar 2.4s infinite;
+}
+
+.whatsapp-flutuante:hover {
+  transform: scale(1.08);
+}
+
+.botao-topo {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  box-shadow: var(--sombra);
+  font-size: 1.2rem;
+  display: none; /* aparece via JS quando o usuário rola a página */
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+.botao-topo:hover {
+  transform: translateY(-4px);
+}
+
+
+/* =================================================================
+   9. RODAPÉ
+================================================================= */
+.rodape {
+  background: var(--cor-vinho-escura);
+  color: #f2f2f2;
+  padding: 40px 0 24px;
+}
+
+.rodape__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.rodape__logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.rodape__marca p:last-child {
+  color: #e8c3d1;
+  font-size: 0.9rem;
+}
+
+.rodape__redes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.rodape__redes a {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+  opacity: 0.85;
+  transition: opacity var(--transicao);
+}
+
+.rodape__redes a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.rodape__copy {
+  font-size: 0.8rem;
+  color: #c396a8;
+  margin-top: 8px;
+}
+
+
+/* =================================================================
+   10. ANIMAÇÕES
+================================================================= */
+
+/* Elementos começam invisíveis e sobem levemente; JS adiciona
+   a classe "visivel" quando o elemento entra na tela */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pulsar {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+  70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+
+/* =================================================================
+   11. RESPONSIVO (CELULAR E TABLET)
+   Prioridade para a experiência no celular, conforme solicitado.
+================================================================= */
+@media (max-width: 860px) {
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 62px;
+    left: 0;
+    right: 0;
+    background: var(--cor-fundo);
+    box-shadow: 0 10px 20px rgba(92, 26, 53, 0.12);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transicao);
+  }
+
+  .nav.aberto {
+    max-height: 400px;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 20px 20px;
+    gap: 4px;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .banner {
+    padding: 36px 0;
+  }
+
+  .banner__container {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .banner__texto p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn--primario {
+    width: 100%;
+  }
+
+  .whatsapp-flutuante {
+    width: 52px;
+    height: 52px;
+    bottom: 18px;
+    right: 18px;
+  }
+
+  .botao-topo {
+    bottom: 18px;
+    left: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  /* No celular, 1 produto por linha deixa os cards mais legíveis
+     e os botões de WhatsApp com boa área de toque */
+  .produtos__grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+
+  .galeria__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modal__fechar {
+    top: 12px;
+    right: 12px;
+  }
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorvetes da Erleny | Picolés</title>
+  <meta name="description" content="Sorvetes da Erleny - Picolé Roscão, Picolé Recheado e Moreninha. Peça pelo WhatsApp!">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- CABEÇALHO / MENU -->
+  <!-- ============================================= -->
+  <header class="header" id="topo">
+    <div class="container header__container">
+
+      <a href="#topo" class="logo">
+        🍦 <span>Sorvetes da Erleny</span>
+      </a>
+
+      <!-- Botão do menu mobile (hambúrguer) -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Menu de navegação -->
+      <nav class="nav" id="nav">
+        <ul class="nav__list">
+          <li><a href="#topo" class="nav__link">Início</a></li>
+          <li><a href="#produtos" class="nav__link">Produtos</a></li>
+          <li><a href="#galeria" class="nav__link">Galeria</a></li>
+          <li><a href="#contato" class="nav__link">Contato</a></li>
+          <li>
+            <a href="https://www.instagram.com/erlennyperonico/" target="_blank" rel="noopener" class="nav__link nav__link--instagram">
+              📸 Instagram
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ============================================= -->
+  <!-- BANNER PRINCIPAL -->
+  <!-- ============================================= -->
+  <section class="banner">
+    <div class="container banner__container">
+
+      <div class="banner__texto fade-in">
+        <h1>O sabor que refresca seu dia!</h1>
+        <p>Picolés deliciosos para deixar seu dia ainda mais gostoso.</p>
+        <a href="#produtos" class="btn btn--primario">Ver produtos</a>
+      </div>
+
+      <!-- Espaço reservado para a foto principal do banner. -->
+      <!-- Depois é só colocar o arquivo real em imagens/banner.jpg -->
+      <div class="banner__imagem fade-in">
+        <img
+          src="imagens/banner.png"
+          alt="Foto principal da Sorvetes da Erleny"
+          onerror="this.classList.add('img-placeholder--erro')"
+        >
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- SEÇÃO DE PRODUTOS -->
+  <!-- ============================================= -->
+  <section class="produtos" id="produtos">
+    <div class="container">
+      <h2 class="titulo-secao fade-in">Nossos Picolés</h2>
+      <p class="subtitulo-secao fade-in">Feitos com carinho para adoçar o seu dia.</p>
+
+      <!--
+        Somente 3 produtos, conforme solicitado.
+        Para trocar preço/nome, edite o texto normalmente.
+        O atributo data-produto e data-preco são usados para montar
+        a mensagem automática do WhatsApp — mantenha-os coerentes
+        com o nome e preço mostrados no card.
+      -->
+      <div class="produtos__grid">
+
+        <!-- Produto 1 -->
+        <div class="card-produto fade-in">
+          <div class="card-produto__imagem">
+            <img src="imagens/roscao.jpg" alt="Picolé Roscão" onerror="this.classList.add('img-placeholder--erro')">
+          </div>
+          <div class="card-produto__conteudo">
+            <h3>Picolé Roscão</h3>
+            <span class="card-produto__preco">R$ 2,00</span>
+
+            <!-- Seletor de quantidade: data-produto-id precisa ser único
+                 e data-preco precisa ser só o número (sem "R$"), usado nos cálculos -->
+            <div class="quantidade" data-produto-id="roscao" data-nome="Picolé Roscão" data-preco="2">
+              <button type="button" class="quantidade__btn quantidade__btn--menos" aria-label="Diminuir quantidade de Picolé Roscão">−</button>
+              <span class="quantidade__valor">0</span>
+              <button type="button" class="quantidade__btn quantidade__btn--mais" aria-label="Aumentar quantidade de Picolé Roscão">+</button>
+            </div>
+
+            <span class="card-produto__subtotal" hidden>R$ 0,00</span>
+          </div>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="card-produto fade-in">
+          <div class="card-produto__imagem">
+            <img src="imagens/recheado.jpg" alt="Picolé Recheado" onerror="this.classList.add('img-placeholder--erro')">
+          </div>
+          <div class="card-produto__conteudo">
+            <h3> Picolé Recheado</h3>
+            <span class="card-produto__preco">R$ 4,00</span>
+
+            <div class="quantidade" data-produto-id="recheado" data-nome="Picolé Recheado" data-preco="4">
+              <button type="button" class="quantidade__btn quantidade__btn--menos" aria-label="Diminuir quantidade de Picolé Recheado">−</button>
+              <span class="quantidade__valor">0</span>
+              <button type="button" class="quantidade__btn quantidade__btn--mais" aria-label="Aumentar quantidade de Picolé Recheado">+</button>
+            </div>
+
+            <span class="card-produto__subtotal" hidden>R$ 0,00</span>
+          </div>
+        </div>
+
+        <!-- Produto 3 -->
+        <div class="card-produto fade-in">
+          <div class="card-produto__imagem">
+            <img src="imagens/moreninha.jpg" alt="Moreninha" onerror="this.classList.add('img-placeholder--erro')">
+          </div>
+          <div class="card-produto__conteudo">
+            <h3> Moreninha</h3>
+            <span class="card-produto__preco">R$ 3,00</span>
+
+            <div class="quantidade" data-produto-id="moreninha" data-nome="Moreninha" data-preco="3">
+              <button type="button" class="quantidade__btn quantidade__btn--menos" aria-label="Diminuir quantidade de Moreninha">−</button>
+              <span class="quantidade__valor">0</span>
+              <button type="button" class="quantidade__btn quantidade__btn--mais" aria-label="Aumentar quantidade de Moreninha">+</button>
+            </div>
+
+            <span class="card-produto__subtotal" hidden>R$ 0,00</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============================================= -->
+      <!-- RESUMO DO PEDIDO -->
+      <!-- Some/aparece e atualiza sozinho conforme a pessoa escolhe as quantidades acima -->
+      <!-- ============================================= -->
+      <div class="pedido-resumo fade-in" id="pedidoResumo">
+        <h3>Seu pedido</h3>
+
+        <ul class="pedido-resumo__lista" id="pedidoLista">
+          <li class="pedido-resumo__vazio" id="pedidoVazio">Escolha a quantidade de cada picolé acima 👆</li>
+        </ul>
+
+        <div class="pedido-resumo__total">
+          <span>Total</span>
+          <span id="pedidoTotal">R$ 0,00</span>
+        </div>
+
+        <button type="button" class="btn btn--whatsapp" id="botaoPedido" disabled>
+          Fazer pedido pelo WhatsApp
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- GALERIA -->
+  <!-- ============================================= -->
+  <section class="galeria" id="galeria">
+    <div class="container">
+      <h2 class="titulo-secao fade-in">Galeria</h2>
+      <p class="subtitulo-secao fade-in">Toque em uma foto para ver em tamanho maior.</p>
+
+      <!--
+        Para adicionar mais fotos na galeria, copie um bloco
+        <button class="galeria__item"> ... </button> e troque o
+        caminho da imagem (src) e o texto do alt.
+        Cada item é um botão para permitir abrir o modal ao clicar.
+      -->
+      <div class="galeria__grid">
+        <button class="galeria__item fade-in" type="button" data-img="imagens/foto1.jpg">
+          <img src="imagens/foto1.jpg" alt="Foto da galeria 1" onerror="this.classList.add('img-placeholder--erro')">
+        </button>
+        <button class="galeria__item fade-in" type="button" data-img="imagens/foto2.jpg">
+          <img src="imagens/foto2.jpg" alt="Foto da galeria 2" onerror="this.classList.add('img-placeholder--erro')">
+        </button>
+        <button class="galeria__item fade-in" type="button" data-img="imagens/foto3.jpg">
+          <img src="imagens/foto3.jpg" alt="Foto da galeria 3" onerror="this.classList.add('img-placeholder--erro')">
+        </button>
+        <button class="galeria__item fade-in" type="button" data-img="imagens/foto4.jpg">
+          <img src="imagens/foto4.jpg" alt="Foto da galeria 4" onerror="this.classList.add('img-placeholder--erro')">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal (janela) para exibir a foto da galeria em tamanho maior -->
+  <div class="modal" id="modalGaleria">
+    <button class="modal__fechar" id="modalFechar" aria-label="Fechar">&times;</button>
+    <img src="" alt="Foto ampliada" id="modalImagem" class="modal__imagem">
+  </div>
+
+  <!-- ============================================= -->
+  <!-- CONTATO / PEDIDOS -->
+  <!-- ============================================= -->
+  <section class="contato" id="contato">
+    <div class="container">
+      <h2 class="titulo-secao fade-in">Faça seu pedido</h2>
+      <p class="subtitulo-secao fade-in">Fale com a gente e peça o seu picolé!</p>
+
+      <div class="contato__grid">
+
+        <div class="contato__card fade-in">
+          <span class="contato__icone">📱</span>
+          <h3>WhatsApp</h3>
+          <p>(83) 98172-9020</p>
+          <button class="btn btn--whatsapp btn--pedir-generico">
+            Chamar no WhatsApp
+          </button>
+        </div>
+
+        <div class="contato__card fade-in">
+          <span class="contato__icone">📸</span>
+          <h3>Instagram</h3>
+          <p>@erlennyperonico</p>
+          <a href="https://www.instagram.com/erlennyperonico/" target="_blank" rel="noopener" class="btn btn--secundario">
+            Seguir no Instagram
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <button
+    type="button"
+    class="whatsapp-flutuante btn--pedir-generico"
+    aria-label="Pedir pelo WhatsApp"
+    title="Pedir pelo WhatsApp"
+  >
+    💬
+  </button>
+
+  <!-- ============================================= -->
+  <!-- RODAPÉ -->
+  <!-- ============================================= -->
+  <footer class="rodape">
+    <div class="container rodape__container">
+
+      <div class="rodape__marca">
+        <p class="rodape__logo">🍦 Sorvetes da Erleny</p>
+        <p>Picolés deliciosos para deixar seu dia mais refrescante.</p>
+      </div>
+
+      <div class="rodape__redes">
+        <a href="https://www.instagram.com/erlennyperonico/" target="_blank" rel="noopener">
+          📸 @erlennyperonico
+        </a>
+        <a href="https://wa.me/5583981729020" target="_blank" rel="noopener">
+          📱 (83) 98172-9020
+        </a>
+      </div>
+
+      <p class="rodape__copy">&copy; <span id="anoAtual"></span> Sorvetes da Erleny. Todos os direitos reservados.</p>
+
+    </div>
+  </footer>
+
+  <!-- Botão "voltar ao topo" -->
+  <button id="botaoTopo" class="botao-topo" aria-label="Voltar ao topo">↑</button>
+
+  <script src="game.js"></script>
+</body>
+</html>
